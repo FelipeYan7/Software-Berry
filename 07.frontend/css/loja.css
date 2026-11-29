@@ -1,0 +1,258 @@
+/* ==========================================================================
+   loja.css — personalização da loja (Etapa 4)
+   Identidade visual (fonte, botões, cards, cor secundária), seções da página
+   inicial, carrossel de banners, Sobre e Contato.
+   Os atributos data-fonte / data-botao / data-card ficam no <html> e são
+   aplicados por js/modules/tema.js. Sem atributo = visual padrão do tema.
+   ========================================================================== */
+
+/* ------------------------------- FONTES ---------------------------------- */
+/* Só fontes do sistema: nada é baixado. Cada pilha tem alternativas para
+   Windows, macOS/iOS e Android. */
+
+:root[data-fonte="classica"],
+[data-fonte="classica"] {
+  --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --peso-titulo: 700;
+  --espaco-titulo: -0.01em;
+}
+
+:root[data-fonte="moderna"],
+[data-fonte="moderna"] {
+  --fonte-base: "Avenir Next", Avenir, "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --fonte-titulo: "Avenir Next", Avenir, "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --peso-titulo: 600;
+  --espaco-titulo: -0.015em;
+}
+
+/* Um elemento com data-fonte (amostras e prévia do painel) usa a própria fonte. */
+[data-fonte] { font-family: var(--fonte-base); }
+
+/* ------------------------------- BOTÕES ---------------------------------- */
+/* Só na loja: o painel mantém o próprio visual. */
+
+:root[data-botao="arredondado"] body[data-area="publica"] .botao:not(.botao--icone):not(.botao--link) {
+  border-radius: var(--raio-full);
+}
+:root[data-botao="suave"] body[data-area="publica"] .botao:not(.botao--icone):not(.botao--link) {
+  border-radius: var(--raio-md);
+}
+:root[data-botao="reto"] body[data-area="publica"] .botao:not(.botao--link),
+:root[data-botao="reto"] body[data-area="publica"] .chip,
+:root[data-botao="reto"] body[data-area="publica"] .busca .entrada {
+  border-radius: 3px;
+}
+
+/* -------------------------------- CARDS ---------------------------------- */
+
+:root[data-card="borda"] .cartao-produto,
+:root[data-card="sombra"] .cartao-produto {
+  padding: var(--esp-2);
+  background: var(--superficie);
+  border-radius: calc(var(--raio-lg) + 4px);
+}
+:root[data-card="borda"] .cartao-produto { border: 1px solid var(--borda-forte); }
+:root[data-card="sombra"] .cartao-produto { box-shadow: var(--sombra-2); }
+:root[data-card="borda"] .cartao-produto__corpo,
+:root[data-card="sombra"] .cartao-produto__corpo { padding-inline: var(--esp-1); padding-bottom: var(--esp-1); }
+
+/* --------------------------- COR SECUNDÁRIA ------------------------------ */
+/* Quando definida, colore a abertura e o selo de categoria. O texto em cima
+   usa a cor calculada para contraste (branco ou quase-preto). */
+
+.banner {
+  background: var(--cor-secundaria, var(--fundo-alt));
+  color: var(--cor-secundaria-contraste, var(--texto));
+}
+.banner .banner__subtitulo { color: inherit; opacity: 0.82; }
+
+.cartao-produto__selo {
+  background: var(--cor-secundaria, var(--superficie));
+  color: var(--cor-secundaria-contraste, var(--cor-primaria-texto));
+}
+
+/* -------------------------------- LOGO ----------------------------------- */
+
+.marca__logo {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 120px;
+  object-fit: contain;
+}
+/* Celular: o logo não pode espremer o nome da loja nem os botões do topo. */
+@media (max-width: 479px) {
+  .marca__logo { height: 32px; max-width: 64px; }
+}
+
+/* ----------------------- CABEÇALHO DAS SEÇÕES ---------------------------- */
+
+.secao__descricao {
+  max-width: 60ch;
+  margin-top: var(--esp-1);
+  color: var(--texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* ------------------------------ BANNERS ---------------------------------- */
+/* Carrossel com rolagem nativa (toque/arrasto) e encaixe por slide; setas e
+   pontos aparecem só quando há mais de um banner. Sem troca automática. */
+
+.secao-banners { padding-top: var(--esp-5); }
+.secao-banners__titulo { margin-bottom: var(--esp-3); font-size: var(--texto-xl); }
+
+.carrossel { position: relative; }
+
+.carrossel__trilho {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 0;   /* sem vão: cada slide ocupa exatamente a largura do trilho (ver carrossel.js) */
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--raio-lg);
+  list-style: none;
+}
+.carrossel__trilho::-webkit-scrollbar { display: none; }
+.carrossel__trilho:focus-visible { outline: 3px solid var(--cor-primaria); outline-offset: 3px; }
+
+.carrossel__slide {
+  position: relative;
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: var(--raio-lg);
+  background: var(--fundo-alt);
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 640px) { .carrossel__slide { aspect-ratio: 12 / 5; } }
+
+.carrossel__imagem,
+.carrossel__imagem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Texto por cima da foto, com véu escuro só onde há texto. */
+.carrossel__legenda {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  padding: var(--esp-8) var(--esp-4) var(--esp-4);
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.35) 60%, transparent);
+}
+@media (min-width: 768px) {
+  .carrossel__legenda { padding: var(--esp-8) var(--esp-6) var(--esp-6); max-width: 70%; background:
+    linear-gradient(to top right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.25) 70%, transparent); }
+}
+.carrossel__titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  letter-spacing: var(--espaco-titulo);
+  font-size: clamp(1.25rem, 5vw, 2.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.carrossel__texto { max-width: 48ch; font-size: var(--texto-sm); opacity: 0.92; }
+
+.carrossel__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-3);
+}
+.carrossel__seta {
+  width: var(--toque);
+  height: var(--toque);
+  font-size: var(--texto-lg);
+  border-radius: 50%;
+}
+.carrossel__pontos { display: flex; gap: 2px; }
+.carrossel__ponto {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: var(--toque);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.carrossel__ponto::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--borda-forte);
+  transition: transform var(--transicao-rapida), background-color var(--transicao-rapida);
+}
+.carrossel__ponto[aria-current="true"]::before { background: var(--cor-primaria); transform: scale(1.25); }
+.carrossel__ponto:focus-visible { outline: 3px solid var(--cor-primaria); outline-offset: -6px; border-radius: 50%; }
+
+/* --------------------------- PRODUTOS EM LISTA --------------------------- */
+
+.grade-produtos--lista { grid-template-columns: 1fr; gap: var(--esp-3); }
+.grade-produtos--lista .cartao-produto {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: var(--esp-3);
+  align-items: start;
+}
+.grade-produtos--lista .cartao-produto__midia { aspect-ratio: 1; }
+.grade-produtos--lista .cartao-produto__corpo { padding-top: 0; }
+.grade-produtos--lista .cartao-produto__selo { display: none; }
+@media (min-width: 768px) {
+  .grade-produtos--lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade-produtos--lista .cartao-produto { grid-template-columns: 148px 1fr; }
+}
+
+/* ------------------------------ SOBRE ------------------------------------ */
+
+.secao-sobre__texto {
+  max-width: 65ch;
+  font-size: var(--texto-md);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* ------------------------------ CONTATO ---------------------------------- */
+
+.contato-lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+@media (min-width: 640px) { .contato-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .contato-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.contato-item {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: var(--toque);
+  padding: var(--esp-3) var(--esp-4);
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  overflow-wrap: anywhere;
+}
+a.contato-item:hover { border-color: var(--cor-primaria); text-decoration: none; }
+.contato-item__icone { flex: none; font-size: var(--texto-lg); }
+.contato-item__rotulo { display: block; font-size: var(--texto-xs); color: var(--texto-suave); }
+
+/* ------------------------------ RODAPÉ ----------------------------------- */
+
+.rodape__redes { display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-3); }
+.rodape__redes a { display: inline-flex; align-items: center; min-height: var(--toque); font-size: var(--texto-sm); }
+.rodape__legal { font-size: var(--texto-xs); color: var(--texto-suave); }

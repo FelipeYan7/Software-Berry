@@ -1,0 +1,23 @@
+# --- Credenciais e segredos locais (NUNCA publicar) ---------------------------
+*.local.ps1
+.env
+.env.*
+
+# --- Backups locais: contêm dados reais do banco e hash de senha -------------
+backups-locais/
+
+# --- Editores e IDEs ---------------------------------------------------------------
+.idea/
+.vscode/
+*.iml
+
+# --- Pacotes e arquivos gerados -----------------------------------------------------
+*.zip
+*.log
+
+# --- Sistema operacional -----------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# O backend tem o próprio .gitignore (target/, uploads/, .dados-locais/ ...).

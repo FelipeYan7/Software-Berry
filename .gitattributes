@@ -1,0 +1,14 @@
+# Padrão: o Git decide e normaliza as quebras de linha.
+* text=auto
+
+# Scripts do Windows precisam de CRLF; o mvnw (Linux/macOS) precisa de LF.
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+mvnw   text eol=lf
+
+# Binários
+*.png  binary
+*.jpg  binary
+*.webp binary
+*.zip  binary

@@ -1,0 +1,195 @@
+/* ==========================================================================
+   variables.css — Design Tokens e Multitema
+   --------------------------------------------------------------------------
+   TODA cor, espaçamento, raio e sombra do projeto sai daqui.
+   Para criar um tema novo basta copiar um bloco :root[data-tema="..."] e
+   trocar os valores — nenhum outro arquivo CSS precisa ser tocado.
+
+   O :root é obrigatório: sem ele o seletor casaria com qualquer elemento
+   que tenha data-tema (os botões do seletor de tema no painel, por exemplo)
+   e o tema "vazaria" para dentro deles.
+
+   O admin grava o tema escolhido em configuracoes.tema e o JS aplica em
+   <html data-tema="...">. A cor primária personalizada é calculada em
+   runtime por js/modules/tema.js, que também deriva o tom de hover, o tom
+   suave e a cor de texto com contraste adequado.
+   ========================================================================== */
+
+:root {
+  /* Cor da marca usada COMO TEXTO (links, selos, chips). Nos temas de fábrica é
+     a própria cor principal; com cor personalizada, tema.js a ajusta para ficar
+     legível (contraste ≥ 4,5:1) sobre o fundo e os cartões do tema. */
+  --cor-primaria-texto: var(--cor-primaria);
+
+  /* ---------- Tipografia ---------- */
+  --fonte-base: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* Títulos: fonte de exibição do sistema (a escolha de fontes da loja chega na Etapa 4). */
+  --fonte-titulo: "Segoe UI Variable Display", "SF Pro Display", "Segoe UI", system-ui,
+                  -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --peso-titulo: 800;
+  --espaco-titulo: -0.03em;
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-forte: 700;
+
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-md: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.375rem;
+  --texto-2xl: 1.75rem;
+  --texto-3xl: 2.25rem;
+
+  /* ---------- Escala de espaçamento (múltiplos de 4px) ---------- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+
+  /* ---------- Raios ---------- */
+  --raio-sm: 6px;
+  --raio-md: 12px;
+  --raio-lg: 20px;
+  --raio-full: 999px;
+
+  /* ---------- Layout ---------- */
+  --largura-container: 1180px;
+  --altura-cabecalho: 64px;
+  --largura-gaveta: 420px;
+  --toque: 44px;            /* alvo mínimo de toque recomendado (WCAG 2.5.5) */
+
+  /* ---------- Movimento ---------- */
+  --transicao-rapida: 140ms ease;
+  --transicao: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---------- Cores de estado (iguais em todos os temas) ---------- */
+  /* Verdes escurecidos para texto branco legível (WCAG AA: 5,0:1 e 7,1:1). */
+  --cor-sucesso: #15803d;
+  --cor-sucesso-hover: #166534;
+  --cor-perigo: #dc2626;
+  --cor-perigo-hover: #b91c1c;
+  --cor-aviso: #b45309;
+  --cor-aviso-suave: #fef3c7;
+  --cor-whatsapp: #25d366;
+
+  /* ---------- TEMA PADRÃO: ROSA NAN ---------- */
+  /* Cores principais com contraste AA (≥ 4,5:1) para o texto branco dos botões. */
+  --cor-primaria: #bd4572;
+  --cor-primaria-hover: #9f3a60;
+  --cor-primaria-suave: #ffe7f0;
+  --cor-primaria-contraste: #ffffff;
+
+  --fundo: #fff7fa;
+  --fundo-alt: #ffeef4;
+  --superficie: #ffffff;
+  --superficie-alt: #fff9fb;
+  --borda: #f6dde6;
+  --borda-forte: #e8b9cc;
+
+  --texto: #3a1d28;
+  --texto-suave: #7d5b68;
+  --texto-inverso: #ffffff;
+
+  --sombra-1: 0 1px 2px rgba(80, 30, 50, 0.07);
+  --sombra-2: 0 4px 16px rgba(80, 30, 50, 0.09);
+  --sombra-3: 0 18px 48px rgba(80, 30, 50, 0.18);
+  --overlay-cor: rgba(58, 29, 40, 0.5);
+}
+
+/* =============================== TEMA CLARO ============================== */
+:root[data-tema="claro"] {
+  --cor-primaria: #7c3aed;
+  --cor-primaria-hover: #6d28d9;
+  --cor-primaria-suave: #ede9fe;
+  --cor-primaria-contraste: #ffffff;
+
+  --fundo: #f6f7fb;
+  --fundo-alt: #eceef6;
+  --superficie: #ffffff;
+  --superficie-alt: #f9fafc;
+  --borda: #e2e5ee;
+  --borda-forte: #cbd0e0;
+
+  --texto: #16182a;
+  --texto-suave: #5d6480;
+  --texto-inverso: #ffffff;
+
+  --sombra-1: 0 1px 2px rgba(16, 20, 40, 0.06);
+  --sombra-2: 0 4px 16px rgba(16, 20, 40, 0.08);
+  --sombra-3: 0 18px 48px rgba(16, 20, 40, 0.16);
+  --overlay-cor: rgba(16, 20, 40, 0.5);
+}
+
+/* =============================== TEMA ESCURO ============================= */
+:root[data-tema="escuro"] {
+  --cor-primaria: #f472a6;
+  --cor-primaria-hover: #ec5f97;
+  --cor-primaria-suave: #3a1f2c;
+  --cor-primaria-contraste: #1b1016;
+
+  --fundo: #141013;
+  --fundo-alt: #1b161b;
+  --superficie: #1f1a20;
+  --superficie-alt: #272029;
+  --borda: #342b36;
+  --borda-forte: #473a4a;
+
+  --texto: #f4eef2;
+  --texto-suave: #b7a7b1;
+  --texto-inverso: #141013;
+
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sombra-2: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --sombra-3: 0 18px 48px rgba(0, 0, 0, 0.6);
+  --overlay-cor: rgba(0, 0, 0, 0.66);
+}
+
+/* ============================= TEMA CHOCOLATE ============================ */
+:root[data-tema="chocolate"] {
+  --cor-primaria: #96603a;
+  --cor-primaria-hover: #7c4d2d;
+  --cor-primaria-suave: #f4e6d9;
+  --cor-primaria-contraste: #ffffff;
+
+  --fundo: #fdf8f2;
+  --fundo-alt: #f6ebdf;
+  --superficie: #ffffff;
+  --superficie-alt: #fdf7f0;
+  --borda: #eeddcb;
+  --borda-forte: #d8b995;
+
+  --texto: #2f1d10;
+  --texto-suave: #745a45;
+  --texto-inverso: #ffffff;
+}
+
+/* =============================== TEMA MENTA ============================== */
+:root[data-tema="menta"] {
+  --cor-primaria: #14806b;
+  --cor-primaria-hover: #116c5a;
+  --cor-primaria-suave: #d6f3ec;
+  --cor-primaria-contraste: #ffffff;
+
+  --fundo: #f3fbf9;
+  --fundo-alt: #e4f4f0;
+  --superficie: #ffffff;
+  --superficie-alt: #f5fcfa;
+  --borda: #d7ebe6;
+  --borda-forte: #a9d5cb;
+
+  --texto: #0d2b25;
+  --texto-suave: #4c7169;
+  --texto-inverso: #ffffff;
+}
+
+/* Respeita quem pede menos movimento no sistema operacional. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transicao: 1ms linear;
+    --transicao-rapida: 1ms linear;
+  }
+}
